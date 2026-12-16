@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y curl && \
 
 COPY . .
 
-RUN npm install && npm run build && npm install -g serve
+RUN npm install --legacy-peer-deps && npm run build && npm install -g serve
 
 EXPOSE 5001
 
