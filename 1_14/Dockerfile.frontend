@@ -8,7 +8,9 @@ RUN apt-get update && apt-get install -y curl && \
 
 COPY 1_12 .
 
-RUN npm install && REACT_APP_BACKEND_URL=http://localhost:8080 npm run build && npm install -g serve
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
+
+RUN npm install && npm run build && npm install -g serve
 
 EXPOSE 5001
 
